@@ -1,40 +1,113 @@
-# Alarma
+# AlarmaLinux
 
-Aplicación de escritorio de código abierto para Linux desarrollada en **Python 3** y **Tkinter**, con ventana de `730x880`, fondo azul con marco negro y soporte para alarmas, reloj mundial, temporizador y ejecución en segundo plano[cite: 2, 4, 5].
+Una app de escritorio para Linux con alarmas, reloj mundial, cronómetro y temporizador. Interfaz limpia, minimalista y en modo oscuro, hecha con Python y Tkinter.
 
-Licencia: **GNU GPL v3.0**.
+**Versión:** 2.0.0 · **Licencia:** GPLv3
 
-## Estructura del proyecto
+## Características
 
-* `main.py`: ventana principal (`480x580`), barra superior de navegación, manejo de secciones, botón `+` para añadir alarmas y botón `X` para ocultar en segundo plano[cite: 2, 3, 4, 5].
-* `alarmas.py`: gestión de alarmas en tarjetas (`Hora`, día/mes y `On`/`Off`), modal `Configurar` con edición directa de hora, minutos, `am`/`pm` y `Reponer`, cálculo de tiempo restante y guardado en `alarmas.json`[cite: 2, 3, 4, 5].
-* `reloj_mundial.py`: vista de `Tiempo Real` con fecha, día del mes actual en vivo y horas de distintas zonas[cite: 2, 4, 5].
-* `audio.py`: reproducción y detención de sonidos de alarma (con `pygame` si está disponible o reproductores del sistema como `paplay`, `aplay`, `ffplay`, `mpv` o `cvlc`)[cite: 5, 7].
-* `assets/`: recursos de la aplicación, incluyendo `icono.png` y la carpeta `sonidos/` (por ejemplo `alarma_base.wav`)[cite: 5, 7].
-* `LICENSE`: texto de la licencia GNU GPL v3.0[cite: 7].
+- **Alarmas**: crea todas las que quieras, con nombre, sonido y fecha. Al sonar, la alarma pasa a mañana y queda desactivada. Si la hora que pones ya pasó, se programa para mañana automáticamente.
+- **Reponer**: pospone la alarma 5 minutos (configurable), hasta 5 veces como máximo.
+- **Reloj mundial**: la hora actual en decenas de países, con buscador.
+- **Cronómetro**: con centésimas y vueltas.
+- **Temporizador**: varios a la vez.
+- **Sonidos**: lista de sonidos en Ajustes. Puedes probarlos, añadir los tuyos (`.wav`, `.ogg`, `.flac`, `.mp3`) y eliminar los que no quieras.
+- **Segundo plano**: la ✕ de la ventana no cierra la app; queda una ventanita con el icono en una esquina para volver a abrirla (clic derecho para salir del todo).
+- **Alarma sonando**: ventana pequeña en la esquina de la pantalla, con atajos de teclado.
+- **Pantalla apagada**: pantalla negra con el reloj en movimiento; si suena una alarma, aparece a pantalla completa.
+
+## Atajos de teclado
+
+Cuando suena una alarma:
+
+| Atajo | Acción |
+| --- | --- |
+| `Super + A` | Apagar la alarma |
+| `Super + R` | Reponer |
 
 ## Requisitos
 
-* **Python 3** con `tkinter` (`python3-tk` en distribuciones basadas en Debian)
-* Opcional para audio: `pygame` o utilidades de audio del sistema (`paplay`, `aplay`, `ffplay`, `mpv`, `cvlc`)[cite: 7]
+- Linux (probado en Debian con XFCE)
+- Python 3.9 o superior
+- Tkinter
+- Un reproductor de audio: `paplay`, `pw-play`, `aplay` o `ffplay`
 
-## Instalación y desinstalación
+## Instalación
 
-Desde el paquete del instalador en una terminal:
+### Con el instalador (recomendado)
 
-```bash
-cd ~/AlarmaLinux-1.0.0-installer && sh instalar.sh
-```[cite: 6]
-
-Para desinstalar:
+Funciona en Debian y derivadas, Arch y Fedora. Instala solo lo que falte (pide `sudo` únicamente para eso) y deja la app en tu carpeta de usuario, sin importar tu nombre de usuario.
 
 ```bash
-cd ~/AlarmaLinux-1.0.0-installer && sh desinstalar.sh
-```[cite: 6]
+cd AlarmaLinux-2.0.0-installer
+sh AlarmaLinuxinstaller.sh
+```
 
-## Uso principal
+El instalador:
 
-* **Alarma**: muestra tus alarmas en tarjetas con `On`/`Off`, clic en la hora para editarla y `✕` para eliminarla[cite: 2, 3].
-* **Botón `+`**: abre `Configurar` para crear o editar una alarma, escribir directamente hora, minutos y minutos de `Reponer`, alternar `am`/`pm`, cambiar tono y ver el tiempo restante[cite: 2, 3].
-* **Botón `X`**: minimiza/oculta la ventana en segundo plano mientras siguen revisándose las alarmas; al dispararse una alarma, vuelve al frente con opciones para detener o posponer[cite: 2, 3].
-* **Tiempo Real / temporizador / Ajustes**: alterná entre las distintas secciones desde la barra superior[cite: 2].
+- Copia la app a `~/.local/share/AlarmaLinux`
+- Crea el comando `alarmalinux` y el acceso en el menú de aplicaciones
+- Te pregunta si quieres que inicie con el sistema, en segundo plano
+- Conserva tus sonidos si ya tenías la app instalada
+
+### A mano
+
+Instala las dependencias según tu distribución:
+
+```bash
+# Debian y derivadas
+sudo apt install python3 python3-tk pulseaudio-utils
+
+# Arch
+sudo pacman -S python tk libpulse
+
+# Fedora
+sudo dnf install python3 python3-tkinter pulseaudio-utils
+```
+
+Y ejecuta la app:
+
+```bash
+python3 main.py
+```
+
+## Desinstalación
+
+```bash
+cd AlarmaLinux-2.0.0-installer
+sh AlarmaLinuxuninstaller.sh
+```
+
+Te pregunta si quieres borrar también tus alarmas y ajustes, y por separado tus sonidos. Por defecto no borra nada: si conservas los sonidos, se guardan y se recuperan al reinstalar. Python, Tk y el reproductor de audio no se tocan.
+
+## Dónde se guardan los datos
+
+| Qué | Dónde |
+| --- | --- |
+| Alarmas y ajustes | `~/.config/AlarmaLinux/datos.json` |
+| Sonidos | `assets/sonidos/` dentro de la carpeta de la app |
+
+## Notas
+
+- Si el equipo se suspende, la alarma no sonará. Desactiva la suspensión si la necesitas a esa hora.
+- Los atajos con `Super` funcionan mientras la ventana de la alarma tiene el foco, que ella misma pide al aparecer.
+- Los sonidos de ejemplo se crean solo la primera vez que abres la app; si los borras, no vuelven.
+
+## Estructura del proyecto
+
+```
+AlarmaLinux/
+├── main.py            # punto de entrada y controlador
+├── alarmas.py         # interfaz (ventana principal, alarma sonando, pantalla apagada)
+├── audio.py           # sonidos y reproducción
+├── reloj_mundial.py   # zonas horarias por país
+├── LICENSE            # GPLv3
+└── assets/
+    ├── icono.png
+    ├── icono_chip.png
+    └── sonidos/
+```
+
+## Licencia
+
+AlarmaLinux es software libre y se distribuye bajo la licencia **GNU GPLv3**. Consulta el archivo [LICENSE](LICENSE) para ver el texto completo.
