@@ -1,3 +1,5 @@
+<img width="830" height="634" alt="Captura de pantalla_2026-12-15_20-58-49" src="https://github.com/user-attachments/assets/e0507118-3b59-4286-8e47-b353d521ced0" />
+<img width="830" height="634" alt="Captura de pantalla_2026-12-15_20-58-37" src="https://github.com/user-attachments/assets/6f05fc3e-243f-4e73-9bcd-3bd0c23e3a56" />
 # AlarmaLinux
 
 Una app de escritorio para Linux con alarmas, reloj mundial, cronómetro y temporizador. Interfaz limpia, minimalista y en modo oscuro, hecha con Python y Tkinter.
